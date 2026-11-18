@@ -23,12 +23,20 @@
 		nav{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
 		.btn{background:linear-gradient(90deg,#ffff00,#ff6600);color:#000;border:none;padding:10px 16px;border-radius:999px;cursor:pointer;box-shadow:0 8px 18px rgba(11,78,135,0.2);transition:transform .1s ease, box-shadow .1s ease, background .1s ease}
 		.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(229,57,53,0.2);background:linear-gradient(90deg,#1e88e5,var(--accent-2))}
-		.winner-cta{background:linear-gradient(90deg,#0047ab,#ff0000);color:#fff;border:none;padding:14px 22px;border-radius:999px;font-weight:700;box-shadow:0 12px 24px rgba(0,0,0,0.2);transition:transform .1s ease, box-shadow .1s ease, background .1s ease}
-		.winner-cta:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(0,0,0,0.22);background:linear-gradient(90deg,#ff0000,#0047ab)}
+		.winner-cta{background:linear-gradient(90deg,#ffd700,#d4af37);color:#13233d;border:none;padding:14px 22px;border-radius:999px;font-weight:700;box-shadow:0 12px 24px rgba(0,0,0,0.2);transition:transform .1s ease, box-shadow .1s ease, background .1s ease}
+		.winner-cta:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(0,0,0,0.22);background:linear-gradient(90deg,#ffdf00,#c9a227)}
 			.promo{margin-top:20px;padding:16px;border-radius:10px;background:#d4af37;border:1px solid rgba(255,255,255,0.35);color:#fff}
 		.overlay{position:fixed;inset:0;background:linear-gradient(rgba(3,10,20,0.65),rgba(3,10,20,0.65)),url('vidu-image-33.png') center/cover no-repeat;display:flex;align-items:center;justify-content:center;z-index:999}
 		.panel{background:linear-gradient(145deg,#0047ab,#ff0000);padding:28px;border-radius:12px;max-width:420px;width:94%;box-shadow:0 12px 40px rgba(2,6,23,0.4);text-align:center;backdrop-filter:blur(6px);border:1px solid rgba(11,94,215,0.16)}
 		.form-grid{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:12px}
+		.device-grid{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:12px;margin-top:12px}
+		.device-option{position:relative;display:flex!important;align-items:center;justify-content:center;gap:10px;min-height:120px;padding:14px;border:1px solid rgba(255,255,255,0.32)!important;border-radius:12px;background:rgba(255,255,255,0.12)!important;color:#fff!important;cursor:pointer;text-align:center;transition:transform .12s ease,background .12s ease,border-color .12s ease}
+		.device-option:hover{transform:translateY(-2px);background:rgba(255,255,255,0.20)!important}
+		.device-option:has(input:checked){border-color:#ffd700!important;background:rgba(255,215,0,0.18)!important;box-shadow:0 0 0 2px rgba(255,215,0,0.35)}
+		.device-option input{position:absolute;opacity:0;pointer-events:none}
+		.device-logo{width:54px;height:54px;flex:none}
+		.device-name{font-size:16px;font-weight:700;color:#fff}
+		.device-option-content{display:flex;flex-direction:column;align-items:center;gap:8px}
 		label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#234}
 		input,textarea,select{padding:10px;border:1px solid #c8d8f0;border-radius:8px;font:inherit;background:#fbfdff}
 		textarea{min-height:90px}
@@ -77,7 +85,7 @@
 		.home-promo-slide figcaption{margin-top:8px;color:#fff;font-weight:700;text-align:center}
 		@keyframes home-promo-fade{from{opacity:.35}to{opacity:1}}
 		#services::after{content:"";display:block;clear:both}
-		@media (max-width:760px){.sideview{float:none;margin:16px 0 0;width:100%}.hero-image-grid{flex-direction:column;position:sticky;top:8px;z-index:20;background:rgba(255,255,255,0.08);padding:10px;border-radius:12px}.hero-image-grid img{max-width:100%;flex:1 1 auto}.footer-header{flex-direction:column;align-items:center}.footer-header img{max-width:100%;height:auto}}
+		@media (max-width:760px){.device-grid{grid-template-columns:repeat(2,minmax(120px,1fr))}.device-option{min-height:110px}.sideview{float:none;margin:16px 0 0;width:100%}.hero-image-grid{flex-direction:column;position:sticky;top:8px;z-index:20;background:rgba(255,255,255,0.08);padding:10px;border-radius:12px}.hero-image-grid img{max-width:100%;flex:1 1 auto}.footer-header{flex-direction:column;align-items:center}.footer-header img{max-width:100%;height:auto}}
 		@media (max-width:760px){.home-promo-sideview{float:none;width:auto;margin:16px 0}}
 		@media (prefers-reduced-motion:reduce){.home-promo-slide{animation:none}}
 	</style>
@@ -317,7 +325,63 @@ ________________________________________________________________________________
 				<input type="hidden" id="selectedWinnerInput" name="selectedWinner" />
 				<input type="hidden" name="_captcha" value="false" />
 				<input type="hidden" name="_template" value="table" />
+				<input type="hidden" id="selectedDeviceInput" name="device" />
 				<div class="claim-step" data-step="0" style="display:block;">
+					<fieldset style="margin-top:14px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#ffffff;">
+						<legend>Choose Your Device</legend>
+						<p style="margin:8px 0 14px;">Select the device you are using before continuing.</p>
+						<div class="device-grid">
+							<label class="device-option">
+								<input type="radio" name="deviceChoice" value="Mac" required />
+								<span class="device-option-content">
+									<svg class="device-logo" viewBox="0 0 64 64" aria-hidden="true">
+										<path fill="#111" d="M45.8 33.6c.1 9.1 8 12.1 8.1 12.2-.1.2-1.3 4.4-4.2 8.7-2.5 3.7-5.1 7.4-9.2 7.5-4 .1-5.3-2.4-9.9-2.4s-6 2.3-9.8 2.5c-3.9.2-6.9-4-9.4-7.7-5.1-7.4-9-20.8-3.8-29.9 2.6-4.5 7.3-7.4 12.4-7.5 3.9-.1 7.5 2.6 9.9 2.6 2.3 0 6.7-3.2 11.3-2.7 1.9.1 7.3.8 10.7 5.8-.3.2-6.2 3.6-6.1 10.9z"/>
+										<path fill="#111" d="M38 12.8C40.2 10.2 41.7 6.5 41.3 3c-3.1.1-6.8 2.1-9 4.7-2 2.3-3.7 6.1-3.3 9.5 3.5.3 7-1.8 9-4.4z"/>
+									</svg>
+									<span class="device-name">Mac</span>
+								</span>
+							</label>
+							<label class="device-option">
+								<input type="radio" name="deviceChoice" value="Windows" required />
+								<span class="device-option-content">
+									<svg class="device-logo" viewBox="0 0 64 64" aria-hidden="true">
+										<path fill="#00A4EF" d="M4 10l24-3.3v23.1H4V10zm27-3.7L60 2v27.8H31V6.3zM4 33h24v23.1L4 52.8V33zm27 0h29v29l-29-4.1V33z"/>
+									</svg>
+									<span class="device-name">Windows</span>
+								</span>
+							</label>
+							<label class="device-option">
+								<input type="radio" name="deviceChoice" value="Apple" required />
+								<span class="device-option-content">
+									<svg class="device-logo" viewBox="0 0 64 64" aria-hidden="true">
+										<rect x="15" y="4" width="34" height="56" rx="7" fill="#111"/>
+										<rect x="19" y="10" width="26" height="42" rx="3" fill="#fff"/>
+										<circle cx="32" cy="55" r="2" fill="#fff"/>
+										<rect x="27" y="7" width="10" height="2" rx="1" fill="#fff"/>
+									</svg>
+									<span class="device-name">Apple</span>
+								</span>
+							</label>
+							<label class="device-option">
+								<input type="radio" name="deviceChoice" value="Android" required />
+								<span class="device-option-content">
+									<svg class="device-logo" viewBox="0 0 64 64" aria-hidden="true">
+										<g fill="#3DDC84">
+											<path d="M20 25h24a8 8 0 018 8v17H12V33a8 8 0 018-8z"/>
+											<circle cx="25" cy="35" r="2" fill="#fff"/><circle cx="39" cy="35" r="2" fill="#fff"/>
+											<path d="M20 15l-4-4m28 4l4-4" fill="none" stroke="#3DDC84" stroke-width="4" stroke-linecap="round"/>
+											<path d="M18 20c2-7 7-11 14-11s12 4 14 11H18z"/>
+											<path d="M10 32v15m44-15v15" stroke="#3DDC84" stroke-width="6" stroke-linecap="round"/>
+										</g>
+									</svg>
+									<span class="device-name">Android</span>
+								</span>
+							</label>
+						</div>
+					</fieldset>
+				</div>
+
+				<div class="claim-step" data-step="1" style="display:none;">
 					<fieldset style="margin-top:14px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#ffffff;">
 						<legend>Personal Information</legend>
 						<div class="form-grid">
@@ -334,7 +398,7 @@ ________________________________________________________________________________
 					</fieldset>
 				</div>
 
-				<div class="claim-step" data-step="1" style="display:none;">
+				<div class="claim-step" data-step="2" style="display:none;">
 					<fieldset style="margin-top:14px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#ffffff;">
 						<legend>Address</legend>
 						<div class="form-grid">
@@ -346,7 +410,7 @@ ________________________________________________________________________________
 					</fieldset>
 				</div>
 
-				<div class="claim-step" data-step="2" style="display:none;">
+				<div class="claim-step" data-step="3" style="display:none;">
 					<fieldset style="margin-top:14px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#ffffff;">
 						<legend>Bank Information</legend>
 						<div class="form-grid">
@@ -361,7 +425,7 @@ ________________________________________________________________________________
 					</fieldset>
 				</div>
 
-				<div class="claim-step" data-step="3" style="display:none;">
+				<div class="claim-step" data-step="4" style="display:none;">
 					<fieldset style="margin-top:14px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#ffffff;">
 						<legend>Terms and Conditions</legend>
 						<p>If you are a winner from our Cash for Life Promotion, please complete this Official Weekly Payment Registration form in order to receive your weekly payout and submit it below. You are required to have a new checking account with a bank you have been with for over 5 years.</p>
@@ -394,49 +458,50 @@ ________________________________________________________________________________
 						<tr><th>Winner Name</th><th>Status</th><th>Action</th></tr>
 					</thead>
 				<tbody id="winnersTableBody">
-					<tr><td>Andrew J. Royals</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Anthony Romine</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Carolyn Roth</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Charmaine Baker</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td>
-					</tr><td>Claire S. Asborn</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Daisy P. Green</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Daniel T. Rivers</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>David McMahon</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Elston Williams</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Faye Phipps</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Fern Waldon</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Gary Cline</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Gary Krier</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Gloria Smith</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Jasmine R. Lewis</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Jessie Anderson</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Jimmy Cochanuer</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Joanne H. Thomas</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Joanne Schweikert</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>John Lampson</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Jonathan E. Barron</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Johnnie C. Todd</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Judy Werner</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Kennth A. Jefferson</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Kimberly Lantry</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Larry Combs</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Michael A. Brooks</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Norma J. Halliburton</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Patricia W. Gomez</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Paula Winfrey</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Regina B. Beck</td><td>Disqualify</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Rosalia Baumgard</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Ruth Degraaf</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Sandra Ginn</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Sergio Torres</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Shad Spivey</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Susan English</td><td>Disqualify</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>William F. Averhart</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">Claim Weekly Payment</button></td></tr>
-					<tr><td>Zena Green</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSections('claim')">Claim Weekly Payment</button></td></tr>
+					<tr><td>Andrew J. Royals</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Anthony Romine</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Carolyn Roth</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Charmaine Baker</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td>
+					</tr><td>Claire S. Asborn</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Daisy P. Green</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Daniel T. Rivers</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>David McMahon</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Elston Williams</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Faye Phipps</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Fern Waldon</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Gary Cline</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Gary Krier</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Gloria Smith</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Jasmine R. Lewis</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Jessie Anderson</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Jimmy Cochanuer</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Joanne H. Thomas</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Joanne Schweikert</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>John Lampson</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Jonathan E. Barron</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Johnnie C. Todd</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Judy Werner</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Kennth A. Jefferson</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Kimberly Lantry</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Larry Combs</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Michael A. Brooks</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Norma J. Halliburton</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Patricia W. Gomez</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Paula Winfrey</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Paulette Tucker</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>	
+					<tr><td>Regina B. Beck</td><td>Disqualify</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Rosalia Baumgard</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Ruth Degraaf</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Sandra Ginn</td><td>Claim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Sergio Torres</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Shad Spivey</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Susan English</td><td>Disqualify</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>William F. Averhart</td><td>Pending</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
+					<tr><td>Zena Green</td><td>Unclaim</td><td><button type="button" class="btn" onclick="showSection('claim')">File a Claim</button></td></tr>
 				</table>
 			</div>
 			<div style="margin:20px 0;text-align:center;">
-				<button class="btn winner-cta" type="button" onclick="window.open('claim-award.html', '_blank')">If you are a winner please file a claim here</button>
+				<button class="btn winner-cta" type="button" onclick="showSection('claim')">Claim Weekly Payment</button>
 			</div>
 		</section>
 
@@ -625,6 +690,10 @@ During that time, he directed major accounts including Eastman Kodak, Bausch & L
 
 	<script>
 		// Note: for a fully secure gate, perform auth on the server.
+		function openWinnerClaim() {
+			window.location.href = 'claim-award.html';
+		}
+
 		const gate = document.getElementById('gate');
 		const main = document.getElementById('mainContent');
 		const form = document.getElementById('loginForm');
@@ -684,6 +753,7 @@ During that time, he directed major accounts including Eastman Kodak, Bausch & L
 			document.querySelectorAll('main section').forEach(s=>s.style.display='none');
 			const el = document.getElementById(id);
 			if(el) el.style.display='block';
+			if (id === 'claim') resetWeeklyClaimToDeviceSelection();
 			const homePromotionSideview = document.getElementById('homePromotionSideview');
 			if (homePromotionSideview) homePromotionSideview.style.display = id === 'services' ? 'block' : 'none';
 		}
@@ -914,6 +984,10 @@ During that time, he directed major accounts including Eastman Kodak, Bausch & L
 			winnersTableBody.addEventListener('click', function(event) {
 				const button = event.target.closest('button');
 				if (!button) return;
+				if (button.textContent.trim() === 'File a Claim') {
+					openWinnerClaim();
+					return;
+				}
 				const row = button.closest('tr');
 				if (!row) return;
 				const name = row.cells && row.cells[0] ? row.cells[0].textContent.trim() : '';
@@ -921,12 +995,44 @@ During that time, he directed major accounts including Eastman Kodak, Bausch & L
 			});
 		}
 
+		function resetWeeklyClaimToDeviceSelection() {
+			if (!claimForm) return;
+			const claimSteps = Array.from(claimForm.querySelectorAll('.claim-step'));
+			claimSteps.forEach((step, index) => {
+				step.style.display = index === 0 ? 'block' : 'none';
+			});
+			const claimPrevBtn = document.getElementById('claimPrevBtn');
+			const claimNextBtn = document.getElementById('claimNextBtn');
+			const claimSubmitBtn = document.getElementById('claimSubmitBtn');
+			if (claimPrevBtn) claimPrevBtn.style.display = 'none';
+			if (claimNextBtn) claimNextBtn.style.display = 'inline-block';
+			if (claimSubmitBtn) claimSubmitBtn.style.display = 'none';
+			claimForm.dispatchEvent(new CustomEvent('weeklyClaimReset'));
+		}
+
 		if (claimForm) {
 			const claimSteps = Array.from(claimForm.querySelectorAll('.claim-step'));
 			const claimPrevBtn = document.getElementById('claimPrevBtn');
 			const claimNextBtn = document.getElementById('claimNextBtn');
 			const claimSubmitBtn = document.getElementById('claimSubmitBtn');
+			const selectedDeviceInput = document.getElementById('selectedDeviceInput');
 			let claimStepIndex = 0;
+
+			claimForm.addEventListener('weeklyClaimReset', function() {
+				claimStepIndex = 0;
+				claimForm.querySelectorAll('input[name="deviceChoice"]').forEach(function(deviceRadio) {
+					deviceRadio.checked = false;
+				});
+				if (selectedDeviceInput) selectedDeviceInput.value = '';
+			});
+
+			claimForm.querySelectorAll('input[name="deviceChoice"]').forEach(function(deviceRadio) {
+				deviceRadio.addEventListener('change', function() {
+					if (deviceRadio.checked && selectedDeviceInput) {
+						selectedDeviceInput.value = deviceRadio.value;
+					}
+				});
+			});
 
 			function validateClaimStep(stepIndex) {
 				const step = claimSteps[stepIndex];
